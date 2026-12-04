@@ -1021,6 +1021,12 @@ def map_fieldmap_estimation(
 
     fmap_estimators = [f for f in fmap_estimators if f.bids_id in estimator_map.values()]
 
+    # since there is an issue when running fmap_estimators with subjects containing multiple sessions, with fmaps
+    # using the B0Identifiers, and sessionwise processing <- per session all the B0 identifiers of all sessions are
+    # found -> error since _estimator registry is already filed with them after the first session -> ERROR
+    # Added:
+    fm.clear_registry()
+
     return fmap_estimators, estimator_map
 
 
